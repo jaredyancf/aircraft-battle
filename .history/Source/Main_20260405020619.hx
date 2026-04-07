@@ -1,0 +1,35 @@
+package;
+
+import game.Plane;
+import openfl.ui.Mouse;
+import openfl.events.MouseEvent;
+import openfl.events.Event;
+import openfl.display.Bitmap;
+import openfl.display.BitmapData;
+import openfl.display.Sprite;
+import openfl.Assets;
+
+class Main extends Sprite {
+	var bitmap:Bitmap;
+	var plane:Plane;
+
+	public function new() {
+		super();
+		plane = new Plane();
+		this.x = 100;
+		this.y = 100;
+		this.addChild(plane);
+		this.addEventListener(Event.ENTER_FRAME, onFrame);
+		stage.addEventListener(MouseEvent.MOUSE_MOVE, onMove);
+	}
+
+	private function onMove(e:MouseEvent) {
+		plane.x = this.mouseX+25;
+		plane.y = this.mouseY;
+	}
+
+	private function onFrame(e:Event) {
+		// this.x++;
+		//	plane.x++;
+	}
+}

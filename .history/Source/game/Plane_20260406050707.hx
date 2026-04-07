@@ -1,0 +1,62 @@
+package game;
+
+import openfl.display.Sprite;
+
+class Plane extends Sprite {
+	var delay:Int = 0;
+
+	var bullets:Array<Bullet> = [];
+
+	public function new() {
+		super();
+
+		this.graphics.beginFill(0xFF0000);
+		this.graphics.drawRect(0, 0, 50, 50);
+		this.graphics.endFill();
+	}
+
+	public function onFrame() {
+		delay--;
+		if (delay <= 0) {
+			this.sendBullet();
+
+			delay = 15;
+		}
+		var len = bullets.length;
+
+		while (len > 0) {
+			len--;
+			var bullet = bullets[len];
+			bullet.onFrame();
+			if (bullet.y < -20) {
+				bullet.parent.removeChild(bullet);
+				bullets.remove(bullet);
+			}
+		}
+	}
+
+	public function sendBullet() {
+		var bullet:Bullet = new Bullet();
+
+		this.parent.addChild(bullet);
+		bullet.x = this.x + 25;
+		bullet.y = this.y;
+
+		bullets.push(bullet);
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+	public function testHitEnemy(array: Array<Enemy>) {
+		var name
+	}
+}

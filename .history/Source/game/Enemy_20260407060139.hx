@@ -1,0 +1,20 @@
+package game;
+
+import openfl.display.Sprite;
+
+class Enemy extends Sprite {
+
+
+	p
+	public function new() {
+		super();
+		this.graphics.beginFill(0xFF070707);
+		this.graphics.drawCircle(0, 0, 25);
+		this.graphics.endFill();
+	}
+
+
+    public function onFrame() {
+        this.y += 3;
+    }
+}
